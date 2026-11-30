@@ -1151,6 +1151,23 @@
       stack: [["Sensors", "GPS + accelerometer through browser APIs"], ["Analysis", "Map matching, physics-based fuel model"], ["Tooling", "Python track generator, Node test harness"], ["App", "Offline PWA (service worker), AZ / EN / RU"]]
     },
     {
+      id: "painting-from-air", title: "Painting from Air", kind: "Art · Data · Ecology", year: "2026", status: "live",
+      role: "Creator & developer (solo)", themes: ["ecology", "web"],
+      blurb: "Each day, a city's real air-quality data paints a generative picture: calm blue waves on clean days, torn grey-orange chaos on polluted ones.",
+      lede: "Air pollution is one of the largest environmental health risks, yet on most days nobody can see it. Painting from Air turns daily pollution data into paintings people react to, so a number like \"PM2.5 = 23 µg/m³\" becomes something you can feel.",
+      links: [
+        { label: "Open the live site", href: "https://mausertheking.github.io/painting-from-air/" },
+        { label: "Source on GitHub", href: "https://github.com/Mausertheking/painting-from-air" }
+      ],
+      sections: [
+        { h: "How data becomes a painting", p: ["The European Air Quality Index sets the mood: the higher it is, the more the calm waves tear apart and turn from blue to rust. Fine particles (PM2.5) become specks of soot, coarse dust (PM10) becomes grains, nitrogen dioxide becomes a brown haze, and ozone sets how brightly the sun shines. A seed made from the city and the date makes every painting reproducible, so days and cities can be compared side by side."] },
+        { h: "What a year of paintings showed", table: { head: ["Baku, Dec 2025 – Nov 2026", "Result"], rows: [["Days above the WHO 24-hour PM2.5 guideline", "76 of 364"], ["Annual mean PM2.5 vs WHO annual guideline", "2.2×"], ["Weekend change in NO₂", "≈ −4%, too small to call"]] }, caption: "Model estimates (CAMS) for the city's grid cell, not station readings." },
+        { h: "Built to be shared", p: ["The site exports ready-to-post social cards, a 30-day month poster and a 365-day year poster, compares up to four cities, and has a full-screen exhibition mode for showing the paintings on a screen at school or an event. It works in English, Azerbaijani and Russian."] },
+        { h: "Honest limits", p: ["The data comes from the CAMS atmospheric model, whose grid cells are tens of kilometres wide, so it smooths out street-level traffic pollution. That's why no weekend traffic effect shows up in Baku's NO₂. Ground stations (OpenAQ) would sharpen the picture; they need a small server-side proxy, which is the next step."] }
+      ],
+      stack: [["Art", "p5.js generative painting, seeded per city and date"], ["Data", "Open-Meteo Air Quality API (CAMS, Copernicus)"], ["Analysis", "European AQI from EEA bands, WHO 2021 guidelines, computed in the browser"], ["Hosting", "GitHub Pages, single static page, EN / AZ / RU"]]
+    },
+    {
       id: "verve", title: "Verve: Football from Zero", short: "Verve", kind: "Football · Social impact · iOS", year: "2025–26", status: "appstore",
       role: "Founder & developer", themes: ["football", "security"],
       blurb: "A free iPhone app that teaches girls and women in Azerbaijan to play football from zero: 20 lessons, 12 drills, quizzes and explainer videos, offline in three languages.",
@@ -1260,6 +1277,7 @@
     ecocatcher: { type: "screen", bg: "#C9B79B", img: "img/ecocatcher.jpg" },
     ecolens: { type: "phones", bg: "#123A28", imgs: ["img/ecolens.jpg"] },
     lapyield: { type: "phones", bg: "#0F241A", imgs: ["img/lapyield.jpg"] },
+    "painting-from-air": { type: "screen", bg: "#9DB3C6", img: "img/airpainting.jpg" },
     gla: { type: "screen", bg: "#2B2342", img: "img/gla.jpg" },
     bck: { type: "screen", bg: "#3B1714", img: "img/bck.jpg" }
   };
