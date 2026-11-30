@@ -709,17 +709,17 @@
         </div>
       </div>
       <div class="news-grid">
+        <a class="news-card" href="#/project/homesafe">
+          <div class="media"><div class="stage" style="background:#0E3A40"><span class="phone"><img src="img/homesafe-home.jpg" alt="" loading="lazy"></span><span class="phone"><img src="img/homesafe-result.jpg" alt="" loading="lazy"></span></div></div>
+          <div class="meta"><span class="label">Launch</span><span>November 2026</span></div>
+          <h3>HomeSafe is live: a gas and mold safety check for Baku homes</h3>
+          <p>A free web app in three languages, with an offline emergency screen, an evidence log, repair letters and an AI assistant that never handles emergencies.</p>
+        </a>
         <a class="news-card" href="#/project/verve">
           <div class="media"><div class="stage" style="background:#121620"><span class="phone"><img src="img/verve-home.jpg" alt="" loading="lazy"></span><span class="phone"><img src="img/verve-lesson.jpg" alt="" loading="lazy"></span></div></div>
           <div class="meta"><span class="label">App Store</span><span>November 2026</span></div>
           <h3>Verve: Football from Zero is now on the App Store</h3>
           <p>My free iPhone app that teaches girls and women in Azerbaijan to play football, from the first rule to the first training.</p>
-        </a>
-        <a class="news-card" href="#press">
-          <div class="media"><div class="stage screen" style="background:#C9B79B"><span class="browser"><img src="img/ecocatcher.jpg" alt="" loading="lazy"></span></div></div>
-          <div class="meta"><span class="label">In the news</span><span>October 2026</span></div>
-          <h3>EcoCatcher featured by 1news.az and Modern.az</h3>
-          <p>Azerbaijani news outlets covered the solar, recycled windcatcher that Jamal Naghizade and I designed.</p>
         </a>
         <a class="news-card" href="#/research/cop29-green-innovation">
           <div class="media"><div class="stage paper" style="background:#D5DCE6"><img src="cop29-paper.jpg" alt="" loading="lazy"></div></div>
@@ -734,7 +734,7 @@
   <section class="numbers" aria-label="By the numbers">
     <div class="wrap">
       <dl>
-        <div><dt id="stat-projects">6</dt><dd>Projects shipped and in use</dd></div>
+        <div><dt id="stat-projects">8</dt><dd>Projects shipped and in use</dd></div>
         <div><dt>1</dt><dd>App published on the App Store</dd></div>
         <div><dt id="stat-research">2</dt><dd>Research projects, one published</dd></div>
         <div><dt>5</dt><dd>Awards and certificates</dd></div>
@@ -755,7 +755,7 @@
         <div class="about-text">
           <p class="pull">What interests me most is where technology meets philosophy and ecology: not only how to build something, but whether to, and for whom.</p>
           <p>I'm a student at <strong>Landau School</strong> in Baku, where I study in English. Last year I was the elected <strong>school vice president</strong> and <strong>editor of the school newspaper</strong>, two jobs that taught me the same thing from different sides: leadership is mostly listening, and good writing is mostly rewriting.</p>
-          <p>I'm a self-taught developer, and I build for the city I live in: an app that teaches people how to recycle, a windcatcher that could cool a room without the grid, a lap timer that measures the fuel and CO₂ of every kart lap, and a football app for girls and women in Azerbaijan that is now on the App Store.</p>
+          <p>I'm a self-taught developer, and I build for the city I live in: an app that teaches people how to recycle, a windcatcher that could cool a room without the grid, a lap timer that measures the fuel and CO₂ of every kart lap, a football app for girls and women in Azerbaijan that is now on the App Store, and a home-safety app that helps families check their gas heaters for carbon monoxide risk.</p>
           <p>I'm applying to study <strong>cybersecurity</strong>. Goalkeeping taught me to read the play before the shot, position early, and stay calm when everything happens at once. Security asks for exactly the same instincts.</p>
         </div>
         <aside class="facts" aria-label="At a glance">
@@ -1098,6 +1098,25 @@
 
   var PROJECTS = [
     {
+      id: "homesafe", title: "HomeSafe", kind: "Safety · AI · Security", year: "2026", status: "live",
+      role: "Creator & developer (solo)", themes: ["security", "ai", "web"],
+      blurb: "A free web app that helps families in Baku check gas heaters and damp for carbon monoxide and mold risk, keep dated evidence and ask for repairs.",
+      lede: "Every winter in Azerbaijan, people are poisoned by carbon monoxide from gas water heaters and room heaters that aren't vented properly. HomeSafe turns safety rules into a two-minute check anyone can do, in Azerbaijani, Russian or English, and helps tenants prove a problem and get it fixed.",
+      links: [
+        { label: "Try it live", href: "https://mausertheking.github.io/homesafe-baku/" },
+        { label: "Source on GitHub", href: "https://github.com/Mausertheking/homesafe-baku" }
+      ],
+      sections: [
+        { h: "The problem", p: ["Many families in Baku heat water with a gas kolonka in a small bathroom and heat rooms with gas heaters. Carbon monoxide can't be seen or smelled, few homes have a CO alarm, and many of the people at risk rent. Even when they notice soot or a yellow flame, they don't know how serious it is, how to prove it, or how to ask a landlord to fix it."] },
+        { h: "What it does", list: true, p: ["A gas and CO check and a damp and mold check. The answers run through 32 safety rules, and the app says whether the situation is Urgent, Serious or something to monitor, with the reasons and the next steps.", "A red Emergency button on every screen. The emergency instructions are bundled with the app, so they work without internet.", "An evidence log of photos, notes and symptoms. Each entry gets a time and a SHA-256 fingerprint, so it can be shown later that nothing was changed.", "Repair letters to a landlord, building manager or Azerigaz, and a PDF report of everything in the log.", "An AI assistant for follow-up questions, limited to home safety."] },
+        { h: "Making the AI safe to use", p: ["Before a message reaches the AI, it is checked against a list of emergency words in all three languages (\"gas smell\", \"qaz iyi\", \"запах газа\" and many more). If it matches, the message never goes to the AI: the app opens the emergency screen. The same word list and the same test cases are shared by the app and the server, so they can't drift apart.", "The assistant answers only questions about gas, carbon monoxide, damp, repairs and housing rights. Ask it to write code or do homework and it returns a fixed, translated refusal instead of whatever the model produced."] },
+        { h: "Security and privacy", p: ["The Gemini API key lives only on a server function I set up, never in the app or the public repository, and a scan in every build fails if anything shaped like a key appears. The server accepts requests only from the app's own address and limits each visitor to 30 questions a day without storing their IP address.", "In the browser version there is no account at all: the home profile, evidence, letters and reports stay in the visitor's own browser, and Settings can export or delete everything. The mobile version uses Firebase with database and storage rules that are tested against an emulator, so one user can never read another's evidence."] },
+        { h: "Tested", table: { head: ["Test suite", "Tests"], rows: [["App (rules engine, screens, letters, PDFs)", "137"], ["Server functions and AI proxy", "97"], ["Database and storage security rules", "37"]] }, caption: "Run automatically on every change by GitHub Actions." },
+        { h: "Honest limits", p: ["The safety rules are written from public guidance and are still waiting for review by a qualified gas engineer, and the medical texts by a toxicologist. The app says this on every result. The legal pages are drafts until a lawyer checks them."] }
+      ],
+      stack: [["App", "Flutter (Dart), Riverpod, go_router"], ["Rules", "JSON rules engine with all / any / not conditions"], ["AI", "Google Gemini through a Supabase Edge Function (TypeScript / Deno)"], ["Mobile backend", "Firebase Auth, Firestore, Storage, Cloud Functions"], ["Browser storage", "IndexedDB, SHA-256 and PDFs made on the device"], ["Languages", "Azerbaijani, Russian, English"], ["Hosting", "GitHub Pages + GitHub Actions"]]
+    },
+    {
       id: "ecolens", title: "EcoLens", kind: "AI · Ecology", year: "2025–26", status: "live",
       role: "Founder & developer (solo)", themes: ["ai", "ecology", "security"],
       blurb: "Photograph any piece of waste and learn how to recycle it in Azerbaijan, with a map of nearby recycling points and publicly measured AI accuracy.",
@@ -1273,6 +1292,7 @@
 
   /* ══════════ Media: phone screens on a tint, or a framed screenshot ══════════ */
   var MEDIA = {
+    homesafe: { type: "phones", bg: "#0E3A40", imgs: ["img/homesafe-home.jpg", "img/homesafe-result.jpg", "img/homesafe-chat.jpg"] },
     verve: { type: "phones", bg: "#121620", imgs: ["img/verve-home.jpg", "img/verve-lesson.jpg", "img/verve-drill.jpg"] },
     ecocatcher: { type: "screen", bg: "#C9B79B", img: "img/ecocatcher.jpg" },
     ecolens: { type: "phones", bg: "#123A28", imgs: ["img/ecolens.jpg"] },
@@ -1281,7 +1301,7 @@
     gla: { type: "screen", bg: "#2B2342", img: "img/gla.jpg" },
     bck: { type: "screen", bg: "#3B1714", img: "img/bck.jpg" }
   };
-  var FEATURED = ["verve", "ecocatcher", "ecolens"];
+  var FEATURED = ["homesafe", "verve", "ecocatcher", "ecolens"];
 
   function stage(id, maxPhones) {
     var m = MEDIA[id];
