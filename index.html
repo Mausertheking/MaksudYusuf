@@ -596,6 +596,12 @@
   .reader-close:hover { border-color: #F3F6FB; }
   .reader-scroll { flex: 1; overflow-y: auto; padding: 0 var(--gutter) 2.5rem; -webkit-overflow-scrolling: touch; }
   .reader-scroll img { width: 100%; max-width: 54rem; height: auto; margin: 0 auto; background: #fff; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5); }
+  .reader-scroll img + img { margin-top: 1.5rem; }
+  .reader-tools { display: flex; flex: none; gap: 0.6rem; }
+  .reader-dl { text-decoration: none; display: inline-flex; align-items: center; }
+  .primary-nav a.nav-cv { border: 1px solid var(--line-strong); border-radius: 999px; padding: 0.35rem 0.9rem; }
+  .primary-nav a.nav-cv::after { display: none; }
+  .primary-nav a.nav-cv:hover { border-color: var(--ink); }
 
   .cmdk-overlay { position: fixed; inset: 0; z-index: 50; background: rgba(6, 12, 24, 0.55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: flex; align-items: flex-start; justify-content: center; padding: 12vh var(--gutter) 0; }
   .cmdk-panel { width: 100%; max-width: 36rem; background: var(--card); border: 1px solid var(--line); border-radius: 6px; box-shadow: var(--shadow-lg); overflow: hidden; animation: cmdk-in 0.18s ease-out; }
@@ -643,6 +649,7 @@
     <nav aria-label="Utility">
       <a href="#news">News</a>
       <a href="#press">Press</a>
+      <a href="Maksud-Yusuf-CV.pdf" data-cv>CV</a>
       <a href="https://github.com/Mausertheking" target="_blank" rel="noopener">GitHub</a>
       <a href="mailto:maksud.yusuf2017@gmail.com">Contact</a>
     </nav>
@@ -662,6 +669,7 @@
       <a href="#experience">Experience</a>
       <a href="#beyond">Beyond</a>
       <a href="#contact">Contact</a>
+      <a class="nav-cv" href="Maksud-Yusuf-CV.pdf" data-cv>CV</a>
       <button class="search-btn" id="cmdk-open" type="button" aria-label="Search the site">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4" stroke-linecap="round"/></svg>
         <span id="cmdk-label">Search</span>
@@ -683,6 +691,7 @@
         <div class="btn-row rise d4">
           <a class="btn brass" href="#projects">Explore my work</a>
           <a class="btn ghost" href="#research">Read my research</a>
+          <a class="btn ghost" href="Maksud-Yusuf-CV.pdf" data-cv>View my CV</a>
         </div>
       </div>
       <figure class="portrait-fig rise d2">
@@ -946,6 +955,7 @@
         <a class="mail" href="mailto:maksud.yusuf2017@gmail.com">maksud.yusuf2017@gmail.com</a>
         <div class="btn-row">
           <a class="btn brass" href="mailto:maksud.yusuf2017@gmail.com">Email me</a>
+          <a class="btn ghost" href="Maksud-Yusuf-CV.pdf" data-cv>View my CV</a>
           <a class="btn ghost" href="https://github.com/Mausertheking" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       </div>
@@ -971,7 +981,7 @@
       </div>
       <div>
         <h4>Explore</h4>
-        <ul><li><a href="#about">About</a></li><li><a href="#research">Research</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#press">Press</a></li></ul>
+        <ul><li><a href="#about">About</a></li><li><a href="#research">Research</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#press">Press</a></li><li><a href="Maksud-Yusuf-CV.pdf" data-cv>CV</a></li></ul>
       </div>
       <div>
         <h4>Projects</h4>
@@ -1265,13 +1275,16 @@
       readerEl.setAttribute("aria-modal", "true");
       var bar = el("div", "reader-bar");
       bar.appendChild(el("span", "reader-title"));
+      var tools = el("div", "reader-tools");
+      var dl = el("a", "reader-close reader-dl", "Download PDF ↓");
+      dl.setAttribute("download", "");
+      tools.appendChild(dl);
       var close = el("button", "reader-close", "Close ✕");
       close.type = "button";
       close.addEventListener("click", closeReader);
-      bar.appendChild(close);
+      tools.appendChild(close);
+      bar.appendChild(tools);
       var scroll = el("div", "reader-scroll");
-      var img = el("img");
-      scroll.appendChild(img);
       readerEl.appendChild(bar);
       readerEl.appendChild(scroll);
       readerEl.addEventListener("click", function (e) { if (e.target === scroll) closeReader(); });
@@ -1281,14 +1294,36 @@
     readerReturn = document.activeElement;
     readerEl.querySelector(".reader-title").textContent = item.title;
     readerEl.setAttribute("aria-label", item.title);
-    var im = readerEl.querySelector("img");
-    im.src = item.paper.img;
-    im.alt = item.paper.alt;
-    readerEl.querySelector(".reader-scroll").scrollTop = 0;
+    var sc = readerEl.querySelector(".reader-scroll");
+    sc.innerHTML = "";
+    var pages = item.paper.imgs || [item.paper.img];
+    pages.forEach(function (src, i) {
+      var im = el("img");
+      im.src = src;
+      im.alt = pages.length > 1 ? item.paper.alt + ", page " + (i + 1) + " of " + pages.length : item.paper.alt;
+      im.decoding = "async";
+      sc.appendChild(im);
+    });
+    var dlink = readerEl.querySelector(".reader-dl");
+    if (item.paper.pdf && !IN_FRAME) { dlink.href = item.paper.pdf; dlink.hidden = false; } else { dlink.hidden = true; }
+    sc.scrollTop = 0;
     readerEl.hidden = false;
     document.documentElement.style.overflow = "hidden";
     readerEl.querySelector(".reader-close").focus();
   }
+
+  /* ══════════ CV ══════════ */
+  var CV = {
+    title: "Curriculum Vitae — Maksud Yusuf",
+    paper: { imgs: ["img/cv-1.jpg", "img/cv-2.jpg"], alt: "Curriculum vitae of Maksud Yusuf", pdf: "Maksud-Yusuf-CV.pdf" }
+  };
+  function openCV() { openReader(CV); }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-cv]");
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    openCV();
+  });
 
   /* ══════════ Media: phone screens on a tint, or a framed screenshot ══════════ */
   var MEDIA = {
@@ -1663,7 +1698,8 @@
       { label: "Honors & awards", hint: "Section", act: "#awards" },
       { label: "Goalkeeper and guitarist", hint: "Section", act: "#beyond" },
       { label: "Why cybersecurity — hash demo", hint: "Section", act: "#security" },
-      { label: "Contact", hint: "Section", act: "#contact" }
+      { label: "Contact", hint: "Section", act: "#contact" },
+      { label: "CV (curriculum vitae)", hint: "Document", act: "cv", cv: true }
     ];
     RESEARCH.forEach(function (r) { items.push({ label: r.title, hint: "Research", act: "#/research/" + r.id }); });
     PROJECTS.forEach(function (p) { items.push({ label: p.title, hint: "Project", act: "#/project/" + p.id }); });
@@ -1711,6 +1747,7 @@
     }
     function run(it) {
       close();
+      if (it.cv) { openCV(); return; }
       if (it.ext) { window.open(it.act, "_blank", "noopener"); return; }
       if (it.mail) { window.location.href = it.act; return; }
       if (window.location.hash === it.act) {
