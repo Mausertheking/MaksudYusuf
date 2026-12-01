@@ -564,6 +564,7 @@
   .prose ul.points { margin: 0 0 1em; padding-left: 1.2rem; color: var(--ink-soft); font-size: 1.05rem; }
   .prose ul.points li { margin-bottom: 0.55rem; padding-left: 0.2rem; }
   .prose ul.points li::marker { color: var(--brass); }
+  .case-video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; background: #0b1f17; box-shadow: 0 12px 32px rgba(19, 41, 75, 0.18); }
   .side { align-self: start; position: sticky; top: 6.5rem; display: grid; gap: 1.25rem; }
   @media (max-width: 58rem) { .side { position: static; } }
   .side .facts { padding-bottom: 0.4rem; }
@@ -1129,7 +1130,8 @@
     {
       id: "ecolens", title: "EcoLens", kind: "AI · Ecology", year: "2025–26", status: "live",
       role: "Founder & developer (solo)", themes: ["ai", "ecology", "security"],
-      blurb: "Photograph any piece of waste and learn how to recycle it in Azerbaijan, with a map of nearby recycling points and publicly measured AI accuracy.",
+      blurb: "Photograph any piece of waste and learn how to recycle it in Azerbaijan, with a map of nearby recycling points and measured AI accuracy.",
+      video: { src: "video/ecolens-launch.mp4", poster: "img/ecolens-launch.jpg", caption: "Launch video: one plastic bottle through the real app, from photo to result, in English and Azerbaijani." },
       lede: "An AI waste-sorting app for Azerbaijan. Snap a photo and EcoLens tells you, in Azerbaijani or English, how to recycle or dispose of the item, what happens if you don't, and where the nearest recycling point is.",
       links: [
         { label: "Try it live", href: "https://mausertheking.github.io/ecolens/" },
@@ -1138,7 +1140,7 @@
       sections: [
         { h: "The problem", p: ["Azerbaijan's recycling system is still developing. Containers and drop-off points exist mostly in Baku and larger cities, and the rules aren't obvious, so recyclable, hazardous and electronic waste ends up in general bins because people don't know what to do with it. There was no simple, local, bilingual tool to answer \"what do I do with this?\" at the moment you're holding the item."] },
         { h: "What it does", p: ["AI vision identifies the item and sorts it into one of nine categories: plastic, paper, glass, metal, organic, e-waste, hazardous, textile or general waste. EcoLens then explains which bin or drop-off to use, how to prepare the item, what harm it does if it isn't recycled, and what's realistic in Azerbaijan. A live map shows recycling points near you.", "It's an installable web app that updates itself, with a Capacitor wrapper that packages the same app for iPhone. Accounts have verified email sign-up, a daily scan limit, a saved history and in-app account deletion."] },
-        { h: "Measuring whether the AI is right", p: ["An AI that sounds confident isn't necessarily correct, so every result ends with \"Was this right?\" Each verdict is stored next to the model's own confidence score, and a public Impact page reports accuracy overall and within each confidence band. If accuracy doesn't fall as confidence falls, the confidence number shouldn't be shown to users as it is. Corrections become a list of real failure cases for improving the app.", "The page states its own limits: ratings are self-reported, and people who rate may differ from people who don't."] },
+        { h: "Measuring whether the AI is right", p: ["An AI that sounds confident isn't necessarily correct, so every result ends with \"Was this right?\" Each verdict is stored next to the model's own confidence score, so accuracy can be measured overall and within each confidence band. If accuracy doesn't fall as confidence falls, the confidence number shouldn't be shown to users as it is. Corrections become a list of real failure cases for improving the app.", "The limits are clear: ratings are self-reported, and people who rate may differ from people who don't."] },
         { h: "Early traction", table: { head: ["Measure", "First weeks"], rows: [["People using it", "10"], ["Scans logged", "20"], ["Waste categories seen", "8 of 9"], ["Hazardous or e-waste items", "30%"]] }, caption: "Excluding demo and test accounts." },
         { h: "Security and privacy", p: ["The database uses row-level security, so each user can only ever read their own history. Public statistics come from a server-only function that returns totals and never individual rows. Every secret lives in the server function's environment, never in the app or the code repository."] },
         { h: "Problems I solved", list: true, p: ["Moved the daily scan limit from easily bypassed browser logic to a per-user count enforced on the server.", "Migrated from an always-on Node server with 30–60 second cold starts to a serverless function, bringing hosting cost to $0.", "Diagnosed an outage caused by the free database pausing itself after a quiet week, restored it, and added a scheduled keep-alive.", "Measured real token usage before upgrading the AI model, then tuned it: about $2.90 instead of $7.87 per 1,000 scans, and roughly 4 seconds instead of 10 per answer.", "Worked around OpenStreetMap refusing requests from cloud servers: the phone asks the main server first, then falls back to mirrors through the API."] }
@@ -1542,6 +1544,18 @@
       prev.addEventListener("click", function () { openReader(item); });
       ps.appendChild(prev);
       prose.appendChild(ps);
+    }
+
+    if (item.video) {
+      var vs = el("section");
+      vs.appendChild(el("h2", null, "Launch video"));
+      var vid = el("video", "case-video");
+      vid.src = item.video.src; vid.poster = item.video.poster;
+      vid.controls = true; vid.playsInline = true; vid.preload = "metadata";
+      vid.setAttribute("aria-label", item.title + " launch video");
+      vs.appendChild(vid);
+      if (item.video.caption) vs.appendChild(el("p", "caption", item.video.caption));
+      prose.appendChild(vs);
     }
 
     item.sections.forEach(function (s) {
